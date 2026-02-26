@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabGenius explorez la génétique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;500&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="assets/css/Acceuil.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <a href="HTML Acceuille.html" class="logo-link">
+                <img src="assets/img/Lab.jpeg" alt="LabGenius Logo" class="logo-img">
+                <span class="logo-text">LabGenius<span class="dot"></span></span>
+            </a>
+        </div>
+        
+        <div class="header-action">
+            <div class="search-bar">
+                <input type="search" placeholder="Rechercher votre ADN">
+                <button type="submit">Recherche</button>
+            </div>
+            <div class="user-profile">
+                <a href="profile.html" class="profile-link">
+                    <img src="URL_DE_TON_IMAGE.jpg" alt="Profil" class="user-img" onerror="this.style.display='none'">
+                    
+                    <i class="fas fa-user-circle default-icon"></i>
+                </a>
+            </div>
+            
+            <div class="aut-buttons">
+                <a href="connexion.html" class="login-btn"><i class="fas fa-user"></i>Connexion</a>
+                <a href="signup.html" class="signup-btn">Inscription</a>
+            </div>
+            <button id="theme-toggle" aria-label="Activer le mode sombre"></button>
+        </div>
+
+        <div class="mobile-menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+            <div id="sidebar" class="fixed inset-y-0 left-0 w-72 bg--900 z-[100] transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl">
+    <div class="p-6">
+        <div class="flex justify-between bg-white items-center mb-900 p-100 rounded-xl">
+            <span class="font-bold text-[#000000]">MENU</span>
+            <button id="close-sidebar" class="text-2xl text-white-400">&times;</button>
+        </div>
+        <br>
+        <div id="overlay" class="fixed inset-0 bg-black/50 z-[90] hidden opacity-0 transition-opacity duration-300"></div>
+         <nav class="space-y-4">
+            <a href="HTML Acceuille.html" class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 text-[#2d5a27] font-bold">
+                <i class="fas fa-home w-6"></i> Accueil
+            </a>
+            <a href="#" class="flex items-center gap-4 p-3 rounded-xl hover:bg-white-50 text-gray-700">
+                <i class="fas fa-book-open w-6"></i> A propos
+            </a>
+            <a href="#" class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 text-gray-700">
+                <i class="fas fa-gamepad w-6"></i> nos services
+            </a>
+            <a href="#" class="flex items-center gap-4 p-100 rounded-xl hover:bg-gray-50 text-gray-700">
+                <i class="fas fa-map-marked-alt w-6"></i> mon compte
+            </a>
+            <hr class="my-4 border-gray-100">
+            <a href="#" class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 text-gray-700">
+                <i class="fas fa-cog w-6"></i> Paramètres
+            </a>
+            <button class="w-full mt-6 bg-[#d4a017] text-white py-3 rounded-xl font-bold shadow-lg shadow-yellow-700/20">
+                Soutenir le projet
+            </button>
+        </nav>
+    </div>
+</div>
+        </div>
+
+        
+    </header>
+
+
+        <div class="flex gap-6 px-4 py-2 overflow-x-auto no-scrollbar max-w-7xl mx-auto border-t border-gray-50">
+            <a href="laboratoire.html" class="text-gray-500 hover:text-white shrink-0 text-sm transition">Laboratoire</a>
+            <a href="activités.html" class="text-gray-500 hover:text-white shrink-0 text-sm transition">Activités</a>
+            <a href="document.html" class="text-gray-500 hover:text-white shrink-0 text-sm transition">Documentation</a>
+            <a href="ADN.html" class="text-gray-500 hover:text-white shrink-0 text-sm transition">ADN</a>
+            <a href="Proféssionnel.html" class="text-gray-500 hover:text-white shrink-0 text-sm transition">Professionnels</a>
+            <a href="contact.html" class="text-gray-500 hover:text-white shrink-0 text-sm transition">Contact</a>
+        </div>
+    </header>
+
+
+    <section class="hero-section">
+            <video autoplay muted loop playsinline id="hero-video">
+                <source src="assets/vidéos/PinDown.io_@workbookcreative_1772056291.mp4" type="video/mp4">
+            </video>
+            <div class="hero-content">
+                <h1>L'Acide Désoxyribonucléique</h1>
+                <p>L'ADN est le support universel de l'information génétique. 
+                Encore appélé acide désoxyribonucléique, est la molécule qui contient l'information génétique essentielle au développement et au fonctionnement des organismes vivants.</p>
+                <div class="cta-group">
+                    <button class="btn-primary">Explorer les modules</button>
+                    <a href="SimulationADN.html"><button class="btn-secondary"><i class="fas fa-play"></i> Voir la démo</button></a>
+                </div>
+            </div>
+        </section>
+        
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center mb-24">
+            <div>
+                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                    <i class="fas fa-atom text-purple-500"></i> Architecture Moléculaire
+                </h2>
+                <p class="text-gray-300 mb-4 leading-relaxed">
+                    L'ADN est un long polymère de nucléotides. Chaque nucléotide est une unité fondamentale 
+                    liée par des liaisons phosphodiester, formant une double hélice stabilisée par des 
+                    ponts hydrogène.
+                </p>
+                <h1 class="text-3xl font-bold mb-6 flex items-center gap-3"> La Phase de Design (In Silico)</h1>
+                
+                <p>Avant de toucher à une seule éprouvette, le chercheur travaille sur ordinateur. L'objectif est de concevoir la séquence (l'ordre des bases A, C, G, T) qui codera pour une protéine spécifique.
+
+L'outil : Logiciels de bio-informatique.
+
+L'action : On assemble des "bio-briques" (promoteurs, gènes, terminateurs).
+
+Le concept clé :</p>
+                <br>
+                <li><strong>Le code génétique. On choisit la succession de nucléotides qui, une fois traduits, donneront les acides aminés de la protéine souhaitée.</strong></li>
+                <li><strong>donneront les acides aminés de la protéine souhaitée.</strong></li>
+                <br>
+                
+<div class="lab-card group relative overflow-hidden rounded-2xl bg-slate-900/50 p-8 border border-purple-500/20 hover:border-purple-500/50 transition-all duration-500 cursor-pointer">
+        
+    <div class="absolute inset-0 bg-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+        <div class="text-center p-4">
+            <i class="fas fa-microscope text-3xl text-purple-400 mb-2 animate-pulse"></i>
+            <p class="text-xs font-mono text-purple-300 uppercase tracking-widest">Analyse Séquentielle en cours...</p>
+        </div>
+    </div>
+    
+    <div class="mt-4 flex justify-between items-end">
+        <div>
+            <span class="text-[10px] text-purple-400 font-mono">ID: CELL-092</span>
+            <h3 class="text-xl font-semibold">Noyau Eucaryote</h3>
+        </div>
+        <button class="bg-purple-500/20 hover:bg-purple-500/40 text-purple-300 px-3 py-1 rounded text-xs border border-purple-500/30 transition-colors">
+            Explorer <i class="fas fa-chevron-right ml-1"></i>
+        </button>
+    </div>
+</div>
+
+                <div class="formula mt-6">
+                    Équation de stabilité : $$G \equiv C > A = T$$
+                    <p class="text-[10px] text-gray-500 mt-4">// Les paires G-C possèdent 3 liaisons H, rendant ces régions plus thermostables.</p>
+                </div>
+            </div>
+
+<div class="container">
+    <h1>🔬 Module Pédagogique : Stabilité Thermodynamique</h1>
+    
+    <p>En synthèse génétique, la "force" d'une molécule d'ADN dépend de ses composants. Voici l'équation fondamentale que tout chercheur doit maîtriser :</p>
+
+    <div class="equation-box">
+        <strong>Équation de stabilité :</strong> <br>
+        $$G \equiv C > A = T$$
+    </div>
+
+    <h2>1. Pourquoi cette hiérarchie ?</h2>
+    <p>La stabilité est déterminée par le nombre de <strong>liaisons hydrogène</strong> entre les bases azotées sur les deux brins opposés.</p>
+
+    <div class="dna-visual">
+        <div class="pair">
+            <h3>Paire G-C</h3>
+            <p class="bond-gc">3 Liaisons Hydrogène</p>
+            <p><em>Plus stable, nécessite plus de chaleur pour être séparée.</em></p>
+        </div>
+        <div class="pair">
+            <h3>Paire A-T</h3>
+            <p class="bond-at">2 Liaisons Hydrogène</p>
+            <p><em>Moins stable, se sépare plus facilement.</em></p>
+        </div>
+    </div>
+
+    
+
+    <h2>2. Impact sur le travail au laboratoire</h2>
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                <th>Paramètre</th>
+                <th>Séquence Riche en GC (G-C High)</th>
+                <th>Séquence Riche en AT (A-T High)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Température de fusion (Tm)</strong></td>
+                <td>Élevée (ex: 85°C)</td>
+                <td>Basse (ex: 60°C)</td>
+            </tr>
+            <tr>
+                <td><strong>Difficulté de synthèse</strong></td>
+                <td>Difficile (risque de repliement)</td>
+                <td>Facile</td>
+                </tr>
+            <tr>
+                <td><strong>Consommation d'énergie</strong></td>
+                <td>Forte</td>
+                <td>Faible</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="lab-note">
+        <strong> Note pour l'investisseur :</strong> Les entreprises capables de synthétiser des génomes à fort taux de GC possèdent un avantage technologique majeur, car ces séquences sont souvent présentes dans les gènes industriels complexes et les organismes résistants.
+    </div>
+
+    <h2>3. Conclusion pour le chercheur</h2>
+    <p>Lorsqu'on conçoit un gène artificiel, on ajuste le ratio GC/AT pour s'assurer que l'ADN soit assez stable pour fonctionner, mais assez souple pour être lu par les enzymes de la cellule.</p>
+
+</div>
+            <div class="lab-card">
+                             <img src="assets/img/0d53e001-2a4e-42a6-ad4d-31dbdeae631c-removebg-preview.png" alt="cellule">
+            </div>
+        </div>
+
+      <section class="mb-24 p-8 bg-slate-900/50 border border-slate-800 rounded-2xl">
+    <h2 class="text-3xl font-bold mb-6 text-cyan-400">1. Stabilité et Équations de Liaison</h2>
+    
+    <div class="grid md:grid-cols-2 gap-12">
+        <div>
+            <p class="text-gray-300 mb-4">
+                La double hélice n'est pas seulement un support d'information, c'est une structure physique maintenue par des <strong>liaisons hydrogène</strong>. La force de cette liaison dépend de la composition en bases.
+            </p>
+            <ul class="list-disc list-inside text-gray-400 space-y-2 mb-6">
+                <li><strong>A = T</strong> : 2 liaisons hydrogène (moins stable)</li>
+                <li><strong>G ≡ C</strong> : 3 liaisons hydrogène (plus stable)</li>
+            </ul>
+            
+            <div class="bg-black/40 p-6 rounded-lg border-l-4 border-purple-500">
+                <h4 class="text-sm uppercase tracking-widest text-purple-400 mb-2">Calcul de la Température de Fusion (Tm)</h4>
+                <p class="text-xs text-gray-500 mb-4">Formule de Wallace (pour fragments courts < 14 bases) :</p>
+                <p class="text-2xl text-center py-4">
+                    $T_m = 2(A + T) + 4(G + C)$
+                </p>
+                <p class="text-sm text-gray-400">
+                    Pour le fragment 004-Beta de votre labo, cela explique pourquoi un contenu élevé en <strong>GC</strong> nécessite plus d'énergie (chaleur) pour séparer les brins.
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-col justify-center items-center bg-slate-800/30 rounded-xl p-6">
+            <span class="text-xs text-cyan-500 mb-10 font-mono">Simulateur de Liaison H</span>
+            <div class="lab-card">
+                             <video autoplay muted loop id="hero-video" poster="">
+                <source src="" type="video/mp4">
+            </video>
+            </div>
+            <div class="space-y-4 w-full">
+                <div class="flex justify-between items-center bg-slate-700/50 p-3 rounded">
+                    <span class="font-bold text-cyan-400">A</span>
+                    <div class="flex gap-2 text-gray-600">-- --</div>
+                    <span class="font-bold text-purple-500">T</span>
+                </div>
+                <div class="flex justify-between items-center bg-slate-700/50 p-3 rounded">
+                    <span class="font-bold text-purple-500">G</span>
+                    <div class="flex gap-2 text-gray-600">--- --- ---</div>
+                    <span class="font-bold text-cyan-400">C</span>
+                </div>
+            </div>
+            <p class="mt-4 text-[10px] text-gray-500 italic text-center">
+                Note : La stabilité thermodynamique influence la vitesse de réplication et la transcription.
+            </p>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="mb-24">
+    <h2 class="text-3xl font-bold mb-10 text-center">Du Code à la Fonction : Le Dogme Central</h2>
+    
+    <div class="relative overflow-hidden bg-gradient-to-r from-blue-900/20 to-purple-900/20 p-10 rounded-3xl border border-white/10">
+        <div class="grid md:grid-cols-3 gap-8 relative z-10">
+            
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(59,130,246,0.5)]">1</div>
+                <h3 class="font-bold text-xl mb-2">Transcription</h3>
+                <p class="text-xs text-center text-gray-400 mb-4">L'ADN est copié en ARN messager (ARNm) par l'ARN Polymérase.</p>
+                <div class="font-mono text-[10px] bg-black/50 p-2 rounded">
+                    <span class="text-blue-400">ADN:</span> TAC-GCA <br>
+                    <span class="text-red-400">ARN:</span> AUG-CGU
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(168,85,247,0.5)]">2</div>
+                <h3 class="font-bold text-xl mb-2">Traduction</h3>
+                <p class="text-xs text-center text-gray-400 mb-4">Le ribosome lit les codons (triplets) pour assembler les acides aminés.</p>
+                <div class="flex gap-1">
+                    <div class="px-2 py-1 bg-slate-700 text-[10px] rounded">AUG <br> <span class="text-yellow-500">Met</span></div>
+                    <div class="px-2 py-1 bg-slate-700 text-[10px] rounded">CGU <br> <span class="text-yellow-500">Arg</span></div>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(34,197,94,0.5)]">3</div>
+                <h3 class="font-bold text-xl mb-2">Repliement</h3>
+                <p class="text-xs text-center text-gray-400 mb-4">La chaîne polypeptidique devient une machine biologique 3D.</p>
+                <div class="animate-pulse text-green-400">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M13 7H7v6h6V7z"/><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 000 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/></svg>
+                </div>
+            </div>
+
+        </div>
+        <div class="absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-y-8"></div>
+    </div>
+</section>
+
+<section class="grid md:grid-cols-2 gap-8 mb-24">
+    <div class="p-8 border border-slate-700 rounded-xl">
+        <h3 class="text-xl font-bold mb-4">Combinatoire Génétique</h3>
+        <p class="text-gray-400 text-sm mb-6">
+            Pourquoi des triplets (codons) ? Si le code était binaire, nous ne pourrions coder que $2^2 = 4$ acides aminés. Avec 3 bases, nous obtenons :
+        </p>
+        <div class="text-3xl font-mono text-center bg-slate-800 p-4 rounded-lg">
+            $4^3 = 64 \text{ combinaisons}$
+        </div>
+        <p class="mt-4 text-xs text-gray-500">
+            C'est ce qu'on appelle la <strong>dégénérescence du code</strong> : plusieurs codons peuvent coder pour le même acide aminé (protection contre les mutations).
+        </p>
+    </div>
+
+    <div class="p-8 border border-slate-700 rounded-xl bg-cyan-900/10">
+        <h3 class="text-xl font-bold mb-4">Densité d'Information</h3>
+        <p class="text-gray-400 text-sm mb-4">
+            L'ADN est le support de stockage le plus dense connu. 
+        </p>
+        <ul class="space-y-3 text-sm">
+            <li class="flex justify-between"><span>1 gramme d'ADN</span> <span class="text-white">~215 Pétaoctets</span></li>
+            <li class="flex justify-between"><span>Taux d'erreur</span> <span class="text-white">$10^{-9}$ / réplication</span></li>
+        </ul>
+    </div>
+</section>
+
+<section class="mb-24 bg-gradient-to-b from-transparent to-slate-900 p-8 rounded-3xl border-t border-slate-800">
+    <h2 class="text-3xl font-bold mb-8 text-center">L'Interface Tactile : Sillons Majeurs & Mineurs</h2>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+            <div class="p-4 bg-white/5 border-l-4 border-cyan-500 rounded-r">
+                <h4 class="font-bold text-cyan-400">Le Grand Sillon (Major Groove)</h4>
+                <p class="text-sm text-gray-300">
+                    C'est l'autoroute de l'information. Large de 22 Å (Angström), il permet aux protéines de "palper" les bases azotées et de reconnaître une séquence spécifique (ex: TATA box) sans avoir à séparer les deux brins.
+                </p>
+            </div>
+            
+            <div class="p-4 bg-white/5 border-l-4 border-purple-500 rounded-r">
+                <h4 class="font-bold text-purple-400">Le Petit Sillon (Minor Groove)</h4>
+                <p class="text-sm text-gray-300">
+                    Plus étroit (12 Å), il est souvent le siège de l'hydratation de la molécule et de la liaison de petites molécules thérapeutiques ou antibiotiques.
+                </p>
+            </div>
+        </div>
+
+        <div class="relative h-64 bg-slate-800 rounded-2xl flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+            <div class="z-10 text-center">
+                <div class="inline-block animate-bounce mb-4 text-cyan-400">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
+                </div>
+                <p class="text-xs font-mono uppercase tracking-widest text-gray-400 italic">Scanning de surface protéique...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-24 p-8 bg-slate-950 border border-slate-800 rounded-3xl shadow-2xl">
+    <div class="max-w-4xl mx-auto">
+        
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-black text-white mb-4 uppercase tracking-tighter">
+                Section 06 : Ingénierie de Compaction
+            </h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+                Comment faire tenir <strong>2 mètres</strong> de code dans un noyau de seulement <strong>6 micromètres</strong> ? Un chef-d'œuvre d'organisation fractale à travers quatre niveaux structurels.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-12">
+            
+            <div class="flex flex-col items-center p-4 bg-slate-900/50 border border-slate-800 rounded-xl hover:border-cyan-500 transition-colors group">
+                <div class="h-24 w-full flex items-center justify-center mb-4">
+                    <div class="w-8 h-16 border-2 border-dashed border-cyan-500 rounded-full animate-spin-slow"></div>
+                </div>
+                <h3 class="text-cyan-400 font-bold text-sm mb-1 text-center">1. ADN Nu</h3>
+                <span class="text-[10px] text-gray-500 font-mono mb-2">Diamètre: 2nm</span>
+                <p class="text-[11px] text-gray-400 text-center leading-tight">La double hélice classique sans protéines associées.</p>
+            </div>
+
+            <div class="flex flex-col items-center p-4 bg-slate-900/50 border border-slate-800 rounded-xl hover:border-purple-500 transition-colors group">
+                <div class="h-24 w-full flex items-center justify-center mb-4">
+                    <div class="flex gap-1">
+                        <div class="w-4 h-4 bg-purple-500 rounded-full shadow-[0_0_8px_rgba(168,85,247,0.6)]"></div>
+                        <div class="w-4 h-4 bg-purple-500 rounded-full"></div>
+                        <div class="w-4 h-4 bg-purple-500 rounded-full"></div>
+                    </div>
+                </div>
+                <h3 class="text-purple-400 font-bold text-sm mb-1 text-center">2. Nucléosomes</h3>
+                <span class="text-[10px] text-gray-500 font-mono mb-2">"Collier de perles"</span>
+                <p class="text-[11px] text-gray-400 text-center leading-tight">L'ADN s'enroule autour des <strong>Histones</strong>.</p>
+            </div>
+
+            <div class="flex flex-col items-center p-4 bg-slate-900/50 border border-slate-800 rounded-xl hover:border-blue-500 transition-colors group">
+                <div class="h-24 w-full flex items-center justify-center mb-4">
+                    <div class="w-10 h-16 bg-gradient-to-b from-blue-600 to-transparent opacity-50 rounded-lg skew-x-12"></div>
+                </div>
+                <h3 class="text-blue-400 font-bold text-sm mb-1 text-center">3. Solénoïde</h3>
+                <span class="text-[10px] text-gray-500 font-mono mb-2">Fibre de 30nm</span>
+                <p class="text-[11px] text-gray-400 text-center leading-tight">Empilement hélicoïdal des nucléosomes condensés.</p>
+            </div>
+
+            <div class="flex flex-col items-center p-4 bg-slate-900/50 border border-slate-800 rounded-xl hover:border-white transition-colors group">
+                <div class="h-24 w-full flex items-center justify-center mb-4">
+                    <span class="text-4xl text-white font-black">X</span>
+                </div>
+                <h3 class="text-white font-bold text-sm mb-1 text-center">4. Chromosome</h3>
+                <span class="text-[10px] text-gray-500 font-mono mb-2">Stade Mitotique</span>
+                <p class="text-[11px] text-gray-400 text-center leading-tight">Niveau maximal de condensation pour la division.</p>
+            </div>
+
+        </div>
+
+        
+
+<img src="c:\Users\DELL 7640 13TH GE i7\Downloads\PinDown.io_@Planet_babylon_1772028663.mp4" alt="cellule" class="w-full rounded-2xl mb-12">
+
+
+        <div class="bg-blue-500/5 border border-blue-500/20 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-8">
+            <div class="flex-1">
+                <h4 class="text-xs uppercase tracking-[0.2em] text-blue-400 mb-2 font-bold">Rendement de l'espace</h4>
+                <div class="text-2xl md:text-3xl font-mono text-white mb-4">
+                    2m d'ADN <span class="text-gray-500">→</span> 6µm de noyau
+                </div>
+                <p >
+                    Si l'on agrandissait le noyau d'une cellule à la taille d'une <strong>balle de tennis</strong>, l'ADN contenu à l'intérieur s'étendrait sur plus de <strong>40 kilomètres</strong>.
+                </p>
+            </div>
+            
+            <div class="w-full md:w-48 bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col items-center justify-center text-center">
+                <span class="text-[10px] text-gray-500 uppercase mb-1">Densité Volumique</span>
+                <div class="text-2xl font-black text-green-500">99.9%</div>
+                <div class="w-full bg-gray-800 h-1 mt-2 rounded-full overflow-hidden">
+                    <div class="bg-green-500 h-full w-[99%] animate-pulse"></div>
+                </div>
+                <p>Optimisation spatiale maximale</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<canvas id="constellation-canvas"></canvas>
+
+    <footer class="main-footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>LabGenius</h4>
+                    <p>La génétique du futur, accessible aujourd'hui.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="#plan-site">Plan du site</a></li>
+                        <li>
+                            <a href="#contact">Contact</a>
+                        </li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#support">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contactez-nous</h4>
+                    <p>Email: <a href="mailto:contact@labgenius.fr">contact@labgenius.fr</a></p>
+                    <p>Téléphone: <a href="tel:+242061234567">+242 06 123 4567</a></p>
+                    <p>Adresse: 123 Rue de la Science, POINTE-NOIRE, Congo</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-icons">
+                        <a href="#"><img src="https://via.placeholder.com/30x30?text=F" alt="Facebook" width="30"></a>
+                        <a href="#"><img src="https://via.placeholder.com/30x30?text=T" alt="Twitter" width="30"></a>
+                        <a href="#"><img src="https://via.placeholder.com/30x30?text=L" alt="LinkedIn" width="30"></a>
+                        <a href="#"><img src="https://via.placeholder.com/30x30?text=I" alt="Instagram" width="30"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LabGenius. Tous droits réservés.</p>
+            </div>
+        </footer>
+
+    <script src="assets/script/Thémesombre.js"></script>
+</body>
+</html>

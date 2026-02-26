@@ -1,0 +1,83 @@
+<style>
+  :root {
+    /* On lie les anciennes variables aux nouvelles de LabGenius */
+    --bg: var(--bg-main);
+    --panel: var(--bg-surface);
+    --border: var(--border-color);
+    --accent: var(--primary); /* Violet LabGenius */
+    --accent2: var(--primary-cyan); /* Cyan LabGenius */
+    --accent3: #ff3d6e; /* On garde un rouge pour les erreurs */
+    --warn: #ffb800;
+    --text: var(--text-main);
+    --dim: var(--text-muted);
+    
+    /* Effets de lueur LabGenius */
+    --glow: 0 0 20px var(--primary-glow);
+    --glow2: 0 0 20px rgba(0, 229, 255, 0.2);
+  }
+
+  /* --- Ajustements du Style pour matcher LabGenius --- */
+  body {
+    background: var(--bg-main);
+    font-family: var(--font-sans); /* Utilise Inter au lieu de Rajdhani */
+  }
+
+  .panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg); /* Arrondis plus doux */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .panel::before {
+    background: var(--grad-primary); /* Ligne de dégradé LabGenius */
+  }
+
+  .header h1 {
+    font-family: var(--font-sans);
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none; /* Le dégradé se suffit à lui-même */
+  }
+
+  /* --- Boutons LabGenius --- */
+  .btn {
+    font-family: var(--font-sans);
+    border-radius: var(--radius-pill); /* Boutons pilules */
+    text-transform: none;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .btn-start {
+    background: var(--grad-primary);
+    color: white;
+    border: none;
+  }
+
+  .btn-abort {
+    background: rgba(255, 61, 110, 0.1);
+    color: var(--accent3);
+    border: 1px solid var(--accent3);
+  }
+
+  /* --- Barre de progression --- */
+  .progress-track {
+    background: var(--lg-glass);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-color);
+  }
+
+  .progress-fill {
+    background: var(--grad-primary);
+    border-radius: var(--radius-pill);
+  }
+
+  /* --- Étapes (Stages) --- */
+  .stage {
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+  }
+</style>

@@ -1,0 +1,1170 @@
+/* ==========================================================================
+   LABGENIUS - DESIGN SYSTEM & STYLESHEET
+   UI/UX Expert & Modern CSS (Inter & Fira Code)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES GLOBALES (:root)
+   -------------------------------------------------------------------------- */
+/* 1. CONFIGURATION DES THÈMES */
+:root {
+    /* Thème SOMBRE par défaut */
+    --bg-main: #0b1c2d; /* Fond sombre LabGenius */
+    --bg-surface: linear-gradient(135deg, #0b1c2d, #1a2a44);
+    --text-main: #ffffff;
+    --text-muted: #a0aec0;
+    --border-color: rgba(255, 255, 255, 0.1);
+    
+    /* ... Vos autres variables (primary, secondary, etc.) ... */
+}
+
+/* Thème CLAIR */
+[data-theme="light"] {
+    --bg-main: #eb8fceb8;
+    --bg-surface: (135deg, #edb6e0, #e2e8f0);
+    --text-main: #0f172a;
+    --text-muted: #4a5568;
+    --border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* 2. STYLE DU BOUTON TOGGLE */
+.btn-theme {
+    background: var(--lg-glass);
+    border: 1px solid var(--lg-border);
+    color: var(--text-main);
+    padding: 10px 15px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-theme:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg-glow);
+}
+
+/* Gestion de l'affichage des icônes */
+[data-theme="light"] .icon-sun { display: none; }
+:root:not([data-theme="light"]) .icon-moon { display: none; }
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--primary-cyan);
+}
+
+/* TRANSITIONS GLOBALES */
+* {
+    transition: all 0.3s ease-in-out;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Accessibilité (Focus WCAG) */
+:focus-visible {
+    outline: 2px dashed var(--lg-purple);
+    outline-offset: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   3. LAYOUT
+   -------------------------------------------------------------------------- */
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+    padding-bottom: 4rem;
+}
+
+section {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.grid-container, .features-grid, .clinical-modules, .clinical-features, .resources-grid, .footer-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* --------------------------------------------------------------------------
+   4. HEADER & NAVIGATION
+   -------------------------------------------------------------------------- */
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: var(--bg-surface-glass);
+    /* Fallback + Backdrop filter optimisé */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+.hero-section {
+    position: absolute;
+    height: 100vh; /* Ajuste la hauteur selon tes besoins */
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white; /* Pour que le texte soit lisible sur la vidéo */
+}
+
+#hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: 1; /* Derrière le contenu */
+    transform: translate(-50%, -50%);
+    object-fit: cover; /* Important pour ne pas déformer la vidéo */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; /* Devant la vidéo */
+    text-align: center;
+    /* Optionnel : ajoute un léger fond sombre pour la lisibilité */
+    background: rgba(0, 0, 0, 0.4); 
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: transform var(--transition-speed);
+}
+
+.logo-link:hover {
+    transform: scale(1.02);
+}
+
+.logo-img {
+    width: 45px;
+    height: auto;
+    filter: drop-shadow(0 0 8px var(--primary-glow));
+    border-radius: var(--radius-sm);
+}
+
+.logo-text {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: var(--logo-font-size);
+    color: var(--lg-white);
+    letter-spacing: -0.5px;
+}
+
+.logo-text .dot {
+    color: var(--primary-cyan);
+    font-family: var(--font-mono);
+    animation: pulse-dot 2s infinite;
+}
+
+.desktop-nav ul {
+    display: flex;
+    gap: 2rem;
+}
+
+.desktop-nav a {
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+}
+
+.desktop-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--primary);
+    transition: width var(--transition-fast);
+}
+
+.desktop-nav a:hover::after {
+    width: 100%;
+}
+
+.header-action {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. COMPOSANTS UI
+   -------------------------------------------------------------------------- */
+
+/* --- Barre de Recherche --- */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100px;
+    padding: 100px;
+    overflow: hidden;
+    background: var(--lg-glass);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--lg-border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-soft);
+    transition: width 0.35s var(--transition-bouncy), box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.search-bar:hover,
+.search-bar:focus-within {
+    width: 320px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: var(--shadow-lg-glow), 0 0 0 1px rgba(123, 92, 255, 0.35);
+}
+
+.search-bar input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--lg-dark);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.search-bar:hover input[type="search"],
+.search-bar:focus-within input[type="search"] {
+    opacity: 1;
+}
+
+.search-bar input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+    font-size: 0.85rem;
+}
+
+.search-bar button {
+    flex-shrink: 0;
+    border: none;
+    background: linear-gradient(135deg, var(--lg-purple), var(--lg-blue));
+    color: var(--lg-white);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(123, 92, 255, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+}
+
+.search-bar:not(:hover):not(:focus-within) button {
+    padding: 8px;
+    font-size: 0;
+}
+
+.search-bar button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(123, 92, 255, 0.45);
+}
+
+/* --- Boutons d'Authentification --- */
+.aut-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Unification des styles de base des boutons */
+button, .btn-primary, .btn-secondary, .btn-explore, .btn-text, .login-btn, .signup-btn {
+    font-family: var(--font-sans);
+    cursor: pointer;
+    border: none;
+    transition: all var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Login (Secondaire - Glassmorphism) */
+.login-btn, .btn-secondary {
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--lg-border);
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--lg-dark);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s var(--transition-bouncy), box-shadow 0.25s var(--transition-bouncy), background-color 0.25s ease;
+}
+
+.login-btn:hover, .btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg-glow);
+    background: rgba(255, 255, 255, 0.85);
+}
+
+/* Signup (Primaire - Gradient) */
+.signup-btn, .btn-primary {
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    background: var(--grad-primary);
+    color: var(--lg-white);
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(123, 92, 255, 0.35);
+    transition: transform 0.25s var(--transition-bouncy), box-shadow 0.25s var(--transition-bouncy);
+}
+
+.signup-btn:hover, .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(123, 92, 255, 0.45);
+}
+
+/* Boutons Annexes */
+.btn-explore {
+    background: rgba(0, 229, 255, 0.1);
+    color: var(--primary);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.btn-explore:hover {
+    background: var(--primary);
+    color: var(--bg-main);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-text {
+    color: var(--text-muted);
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    padding: 0.75rem;
+}
+
+.btn-text:hover {
+    color: var(--text-main);
+}
+
+/* --- Theme Toggle --- */
+#theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-left: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--lg-border);
+    background: var(--lg-glass);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s var(--transition-bouncy), box-shadow 0.3s var(--transition-bouncy);
+}
+
+#theme-toggle::before {
+    content: "☀";
+    font-size: 1rem;
+    color: var(--lg-purple);
+    transition: transform 0.4s var(--transition-bouncy), opacity 0.3s ease;
+}
+#theme-toggle:hover {
+    transform: rotate(15deg) scale(1.05);
+    box-shadow: var(--shadow-lg-glow);
+}
+
+[data-theme="dark"] #theme-toggle::before {
+    content: "🌙";
+    color: var(--lg-blue);
+}
+#theme-toggle::before {
+    content: "☀";
+    font-size: 1rem;
+    color: var(--lg-purple);
+    transition: transform 0.4s var(--transition-bouncy), opacity 0.3s ease;
+}
+
+/* --- Mobile Menu Icon (Burger) --- */
+/* Affiché par défaut avec opacité réduite sur desktop selon consigne */
+.mobile-menu-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    background: transparent;
+    opacity: 0.75;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, background-color 0.25s ease;
+}
+
+.mobile-menu-icon span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: linear-gradient(90deg, #6ae3ff, #4facfe);
+    border-radius: 4px;
+    transition: transform 0.3s var(--transition-bouncy), opacity 0.3s var(--transition-bouncy), background-color 0.3s ease;
+}
+
+.mobile-menu-icon:hover,
+.mobile-menu-icon:focus-visible {
+    opacity: 1;
+    background: var(--lg-glass);
+    box-shadow: var(--shadow-soft), 0 0 12px rgba(0, 180, 255, 0.35);
+    transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   6. SECTIONS PRINCIPALES (Hero, Cartes, Modules)
+   -------------------------------------------------------------------------- */
+.hero-section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding-top: 1rem;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.1) 0%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+    z-index: -1;
+    animation: fadeIn 2s ease-out;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    animation: slideUp 0.8s ease-out;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    animation: slideUp 1s ease-out backwards;
+}
+
+.hero-content div {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: slideUp 1.2s ease-out backwards;
+}
+
+/* Cartes communes */
+.lab-card, .lab-cart, .clinical-card, .projet-card, .resource-card, .module {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.lab-card:hover, .clinical-card:hover, .projet-card:hover, .resource-card:hover, .module:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-glass), 0 0 20px rgba(0, 229, 255, 0.1);
+}
+
+.lab-card h3, .lab-card h4, .clinical-card h3, .resource-card h3, .module h4 {
+    font-size: 1.25rem;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+}
+
+.lab-card p, .clinical-card p, .resource-card p, .module p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Sections Split / Alignement */
+.feature-item {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.feature-item img {
+    margin: 0 auto 1.5rem;
+    filter: drop-shadow(0 0 10px var(--primary-glow));
+}
+
+.about-section, .cta-section {
+    background: linear-gradient(180deg, transparent, rgba(112, 0, 255, 0.05));
+    border-radius: var(--radius-lg);
+    padding: 4rem;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.about-content p {
+    color: var(--text-muted);
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.resource-list {
+    margin-top: 3rem;
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+}
+
+.resource-list li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.resource-list li:last-child {
+    border-bottom: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. FOOTER
+   -------------------------------------------------------------------------- */
+.main-footer {
+    background: var(--bg-surface-glass);
+    border-top: 1px solid var(--lg-white);
+    padding: 4rem 2rem 2rem;
+    margin-top: 4rem;
+}
+
+.footer-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.footer-col h4 {
+    font-family: var(--font-mono);
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+}
+
+.footer-col p, .footer-col ul a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-col ul li {
+    margin-bottom: 0.8rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icons img {
+    opacity: 0.7;
+    transition: var(--transition-fast);
+}
+
+.social-icons a:hover img {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 3rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. ANIMATIONS & ACCESSIBILITÉ
+   -------------------------------------------------------------------------- */
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Accessibilité: Regroupement des préférences de réduction de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   9. RESPONSIVE DESIGN (Nettoyé & Échelonné)
+   -------------------------------------------------------------------------- */
+
+/* Tablette (≤1024px) */
+@media (max-width: 1024px) {
+    .desktop-nav ul { gap: 1rem; }
+    .header-action { gap: 1rem; }
+    .hero-content h1 { font-size: 3rem; }
+    
+    .search-bar:hover,
+    .search-bar:focus-within {
+        width: 260px;
+    }
+    
+    .mobile-menu-icon {
+        opacity: 1; /* Visibilité totale sur tablette */
+    }
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+    .desktop-nav, .aut-buttons {
+        display: none; /* Masquage propre (à piloter via JS plus tard) */
+    }
+
+    .search-bar { width: 40px; }
+    .search-bar:hover,
+    .search-bar:focus-within { width: 220px; }
+
+    .hero-section { min-height: 60vh; }
+    .about-section, .cta-section { padding: 2rem 1rem; }
+    .cta-buttons { flex-direction: column; }
+
+    .login-btn, .btn-secondary { padding: 8px 14px; }
+    .signup-btn, .btn-primary { padding: 8px 18px; font-size: 0.8rem; }
+    #theme-toggle { width: 38px; height: 38px; }
+}
+
+/* Small Mobile (≤480px) */
+@media (max-width: 480px) {
+    .search-bar {
+        display: none; /* Priorité au menu burger et logo */
+    }
+    
+    .logo-text { font-size: 1.2rem; }
+    .logo-img { width: 35px; }
+    
+    .hero-content h1 { font-size: 2.2rem; }
+    
+    .grid-container, .features-grid, .clinical-modules, .clinical-features, .resources-grid, .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resource-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    /* Ombre désactivée pour performance mobile */
+    .lab-card, .clinical-card, .projet-card, .resource-card, .module {
+        box-shadow: none;
+    }
+}
+
+/* Style pour le canvas d'arrière-plan */
+#dna-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Le place derrière tout le contenu */
+    background-color: #020617; /* Fond très sombre pour faire ressortir l'ADN. Ajustez selon votre thème ! */
+    pointer-events: none; /* Permet de cliquer "à travers" le canvas */
+}
+
+/* Assurez-vous que le texte principal reste lisible par-dessus l'animation */
+main, header, footer {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==========================================================================
+   LABGENIUS - DESIGN SYSTEM & STYLESHEET
+   UI/UX Expert & Modern CSS (Inter & Fira Code)
+   Version: 2.1 - Enhanced Visual Fidelity
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES GLOBALES (:root)
+   -------------------------------------------------------------------------- */
+:root {
+    /* Thème Sombre par défaut (Scientifique / Futuriste) */
+    --bg-main: #020617;
+    --bg-surface: rgba(15, 23, 42, 0.6);
+    --bg-surface-glass: rgba(15, 23, 42, 0.8);
+    
+    --primary: #7b5cff;
+    --primary-glow: rgba(123, 92, 255, 0.4);
+    --primary-cyan: #00e5ff;
+    
+    --secondary: #7000ff;
+    --secondary-glow: rgba(112, 0, 255, 0.4);
+    
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: rgba(255, 255, 255, 0.1);
+
+    /* Gradients */
+    --grad-primary: linear-gradient(135deg, #7b5cff, #00e5ff);
+    --grad-text: linear-gradient(135deg, #ffffff 0%, #7b5cff 100%);
+    --grad-surface: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+
+    /* Couleurs LabGenius spécifiques */
+    --lg-purple: #7b5cff;
+    --lg-blue: #5fb3ff;
+    --lg-dark: #020617;
+    --lg-white: #ffffff;
+    --lg-glass: rgba(255, 255, 255, 0.05);
+    --lg-border: rgba(123, 92, 255, 0.3);
+
+    /* Typographie */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Fira Code', monospace;
+    --logo-font-size: 1.6rem;
+
+    /* Rayons & Profondeur */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --radius-pill: 100px;
+
+    /* Ombres (Optimisées pour le mode sombre) */
+    --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+    --shadow-glow: 0 0 20px var(--primary-glow);
+    --shadow-lg-glow: 0 12px 30px rgba(123, 92, 255, 0.2);
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-speed: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-bouncy: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+}
+
+/* Mode Clair (Correction de la palette) */
+[data-theme="light"] {
+    /* Fond principal : un blanc perle avec un très léger reflet bleuté */
+    --bg-main: #ffeffd; 
+    
+    /* Surface : Dégradé doux type "Aurora" (Rose/Bleu/Violet très diffus) */
+    --bg-surface: linear-gradient(135deg, #ffffff 0%, #f0f4ff 50%, #fdf2ff 100%);
+    --bg-surface-glass: rgba(255, 255, 255, 0.7);
+    
+    /* Textes : On garde un contraste fort mais avec une pointe de violet profond */
+    --text-main: #5c156b; /* Indigo très sombre */
+    --text-muted: #0130b1bc; /* Bleu-Violet moderne */
+    
+    /* Bordures : Subtiles, utilisant le bleu du thème */
+    --border-color: rgba(99, 102, 241, 0.15);
+    --lg-glass: rgba(255, 255, 255, 0.4);
+
+    /* Gradients Futuristes (Rose -> Violet -> Bleu) */
+    --grad-text: linear-gradient(135deg, #d946ef 0%, #8b5cf6 50%, #3b82f6 100%);
+    --grad-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    
+    /* Ombres : On utilise un "glow" coloré au lieu d'une ombre noire */
+    --shadow-soft: 0 10px 25px -5px rgba(168, 85, 247, 0.1);
+    --shadow-lg-glow: 0 8px 30px rgba(99, 102, 241, 0.2);
+    
+    /* Accentuation spécifique pour le mode clair */
+    --primary: #8b5cf6; 
+    --primary-cyan: #06b6d4;
+    --secondary: #ec4899; /* Rose néon clair */
+}
+
+#constellation-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Indispensable pour rester derrière */
+    pointer-events: none; /* Permet de cliquer à travers le canvas */
+    background: var(--bg-main);
+    transition: var(--transition-smooth);
+}
+
+/* Optionnel : Ajoute un léger flou pour un effet plus "profond" */
+#constellation-canvas {
+    filter: blur(0.5px);
+}
+/* --------------------------------------------------------------------------
+   2. RESET & BASE
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+/* --------------------------------------------------------------------------
+   3. LAYOUT & GRID SYSTEM
+   -------------------------------------------------------------------------- */
+main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8rem; /* Espacement plus aéré pour le design moderne */
+}
+
+section {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+}
+
+.grid-container, .features-grid, .clinical-modules, .clinical-features, .resources-grid, .footer-grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* --------------------------------------------------------------------------
+   4. HEADER & NAVIGATION
+   -------------------------------------------------------------------------- */
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: var(--bg-surface-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo-img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px var(--primary-glow));
+    border-radius: var(--radius-sm);
+}
+
+.logo-text {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: var(--logo-font-size);
+    color: var(--text-main);
+}
+
+.desktop-nav ul {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.desktop-nav a {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.desktop-nav a:hover {
+    color: var(--primary-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   5. HERO SECTION & VIDEO
+   -------------------------------------------------------------------------- */
+.hero-section {
+    position: relative;
+    height: 90vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.4) contrast(1.1);
+}
+
+.hero-content {
+    max-width: 900px;
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    background: rgba(2, 6, 23, 0.4);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   6. UI COMPONENTS (Buttons, Cards, Search)
+   -------------------------------------------------------------------------- */
+
+/* Amélioration des cadres (Cards) */
+.lab-card, .clinical-card, .projet-card, .resource-card, .module {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    transition: var(--transition-smooth);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* Effet de reflet technique interne */
+    background-image: var(--grad-surface);
+}
+
+.lab-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px; /* Épaisseur de la bordure lumineuse */
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent, rgba(123, 92, 255, 0.3));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.lab-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--primary-cyan);
+    box-shadow: var(--shadow-glass), 0 0 30px rgba(0, 229, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* Barre de Recherche Interactive */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--lg-glass);
+    border: 1px solid var(--lg-border);
+    border-radius: var(--radius-pill);
+    padding: 5px 15px;
+    width: 200px;
+    transition: all var(--transition-speed);
+}
+
+.search-bar:focus-within {
+    width: 350px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 4px rgba(123, 92, 255, 0.15);
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 8px;
+    width: 100%;
+    outline: none;
+}
+
+/* Boutons */
+.btn-primary, .signup-btn {
+    background: var(--grad-primary);
+    color: white;
+    padding: 12px 28px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    box-shadow: var(--shadow-lg-glow);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(123, 92, 255, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   7. ANIMATIONS & CANVAS
+   -------------------------------------------------------------------------- */
+#dna-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+    pointer-events: none;
+}
+
+#bg-canvas { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100%; }
+
+
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content h1 {
+    animation: slideUp 0.8s var(--transition-smooth);
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE DESIGN
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    section { padding: 0 1.5rem; }
+    main { gap: 5rem; }
+    .hero-content h1 { font-size: 3.5rem; }
+}
+
+@media (max-width: 768px) {
+    .desktop-nav { display: none; }
+    .hero-content { padding: 2rem; }
+    .grid-container { grid-template-columns: 1fr; }
+    .main-header { padding: 1rem 1.5rem; }
+}
+

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LabGenius explorez la génétique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;500&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="assets/css/Acceuil.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <a href="HTML Acceuille.html" class="logo-link">
+                <img src="assets/img/Lab.jpeg" alt="LabGenius Logo" class="logo-img">
+                <span class="logo-text">LabGenius<span class="dot"></span></span>
+            </a>
+        </div>
+        
+        <div class="header-action">
+            <div class="search-bar">
+                <input type="search" placeholder="Rechercher votre ADN">
+                <button type="submit">Recherche</button>
+            </div>
+            <div class="user-profile">
+                <a href="profile.html" class="profile-link">
+                    <img src="URL_DE_TON_IMAGE.jpg" alt="Profil" class="user-img" onerror="this.style.display='none'">
+                    
+                    <i class="fas fa-user-circle default-icon"></i>
+                </a>
+            </div>
+            
+            <div class="aut-buttons">
+                <a href="connexion.html" class="login-btn"><i class="fas fa-user"></i>Connexion</a>
+                <a href="signup.html" class="signup-btn">Inscription</a>
+            </div>
+            <button id="theme-toggle" aria-label="Activer le mode sombre"></button>
+        </div>
+
+        <div class="mobile-menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+            <div id="sidebar" class="fixed inset-y-0 left-0 w-72 bg--900 z-[100] transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl">
+    <div class="p-6">
+        <div class="flex justify-between bg-white items-center mb-900 p-100 rounded-xl">
+            <span class="font-bold text-[#000000]">MENU</span>
+            <button id="close-sidebar" class="text-2xl text-white-400">&times;</button>
+        </div>
+        <br>
+        <div id="overlay" class="fixed inset-0 bg-black/50 z-[90] hidden opacity-0 transition-opacity duration-300"></div>
+         <nav class="space-y-4">
+            <a href="HTML Acceuille.html" class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 text-[#2d5a27] font-bold">
+                <i class="fas fa-home w-6"></i> Accueil
+            </a>
+            <a href="#" class="flex items-center gap-4 p-3 rounded-xl hover:bg-white-50 text-gray-700">
+                <i class="fas fa-book-open w-6"></i> A propos
+            </a>
+            <a href="#" class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 text-gray-700">
+                <i class="fas fa-gamepad w-6"></i> nos services
+            </a>
+            <a href="#" class="flex items-center gap-4 p-100 rounded-xl hover:bg-gray-50 text-gray-700">
+                <i class="fas fa-map-marked-alt w-6"></i> mon compte
+            </a>
+            <hr class="my-4 border-gray-100">
+            <a href="#" class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 text-gray-700">
+                <i class="fas fa-cog w-6"></i> Paramètres
+            </a>
+            <button class="w-full mt-6 bg-[#d4a017] text-white py-3 rounded-xl font-bold shadow-lg shadow-yellow-700/20">
+                Soutenir le projet
+            </button>
+        </nav>
+    </div>
+</div>
+        </div>
+
+        
+    </header>
+
+
+        <div class="flex gap-6 px-4 py-2 overflow-x-auto no-scrollbar max-w-7xl mx-auto border-t border-gray-50">
+            <a href="laboratoire.html" class="text-gray-500 hover:text-white shrink-0 text-sm transition">Laboratoire</a>
+            <a href="activités.html" class="text-gray-500 hover:text-white shrink-0 text-sm transition">Activités</a>
+            <a href="document.html" class="text-gray-500 hover:text-white shrink-0 text-sm transition">Documentation</a>
+            <a href="ADN.html" class="text-gray-500 hover:text-white shrink-0 text-sm transition">ADN</a>
+            <a href="Proféssionnel.html" class="text-gray-500 hover:text-white shrink-0 text-sm transition">Professionnels</a>
+            <a href="contact.html" class="text-gray-500 hover:text-white shrink-0 text-sm transition">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <video autoplay muted loop playsinline id="hero-video">
+                <source src="assets/vidéos/ACT1.mp4" type="video/mp4">
+            </video>
+            <div class="hero-content">
+                <h1>Découvrez nos activités <br></h1>
+                <p>Explorez nos modules d'analyse génétique et de séquençage avancé.</p>
+                <div class="cta-group">
+                    <button class="btn-primary">Explorez nos activités</button>
+                    <button class="btn-secondary"><i class="fas fa-play"></i> Voir la démo</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="lab-card p-6">
+                <span class="text-gray-400 text-xs uppercase font-bold tracking-wider">Analyses en cours</span>
+                <div class="text-3xl font-black mt-2 text-[#00e5ff]">12</div>
+            </div>
+            <div class="lab-card p-6">
+                <span class="text-gray-400 text-xs uppercase font-bold tracking-wider">Séquençages terminés</span>
+                <div class="text-3xl font-black mt-2 text-green-400">1,284</div>
+            </div>
+            <div class="lab-card p-6">
+                <span class="text-gray-400 text-xs uppercase font-bold tracking-wider">Capacité GPU</span>
+                <div class="text-3xl font-black mt-2 text-purple-400">84%</div>
+            </div>
+            <div class="lab-card p-6">
+                <span class="text-gray-400 text-xs uppercase font-bold tracking-wider">Erreurs détectées</span>
+                <div class="text-3xl font-black mt-2 text-red-400">0</div>
+            </div>
+        </div>
+
+        <section class="mb-12">
+            <h2 class="text-2xl font-extrabold mb-6 flex items-center gap-3">
+                <i class="fas fa-sync fa-spin text-sm"></i> Séquençages en temps réel
+            </h2>
+            
+            <div class="grid gap-4">
+                <div class="lab-card group">
+                    <div class="activity-item">
+                        <div class="w-12 h-12 rounded-full bg-cyan-500/10 flex items-center justify-center">
+                            <i class="fas fa-dna text-cyan-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Analyse Génomique #BRCA1-99</h4>
+                            <p class="text-sm text-gray-400">Le génome correspond à tout l’ADN contenu dans une cellule d’un organisme (humain, plante, animal, bactérie…).
+                                Il contient :</p>
+
+<li>les gènes → des instructions pour fabriquer des protéines</li>
+<li>des séquences régulatrices → qui disent quand, où et comment les gènes doivent s’exprimer</li>
+
+<p>Chez l’être humain, le génome est composé d’environ 3 milliards de paires de bases (A, T, C, G).</p>
+
+<h4>La bibliothèque génomique : une métaphore simple</h4>
+
+<p>La bibliothèque génomique est une image mentale très utilisée en biologie pour expliquer le génome.
+Imagine ceci :
+</p>
+<li>La bibliothèque → le génome entier</li>
+
+<li>Les livres → les chromosomes</li>
+
+<li>Les chapitres → les gènes</li>
+
+<li>Les lettres → A, T, C et G</li>
+
+<p>Chaque cellule possède la même bibliothèque, mais :
+une cellule de peau ne “lit” pas les mêmes livres qu’une cellule du cerveau
+certaines pages sont ouvertes, d’autres fermées</p>
+                            <div class="progress-bar-bg">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="status-badge status-running">En cours - 65%</span>
+                            <p class="text-[10px] text-gray-500 mt-2">Estimé : 14 min restantes</p>
+                            <a href="genomic-library.html"><button class="btn-secondary mt-2"><i class="fas fa-book"></i> Bibliothèque génomique</button></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lab-card">
+                    <div class="activity-item">
+                        <div class="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center">
+                            <i class="fas fa-check-circle text-green-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Cartographie Chromosomique T21</h4>
+                            <p class="text-sm text-gray-400">Échantillon : Patient_RX_204</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="status-badge status-complete">Terminé</span>
+                            <p class="text-[10px] text-gray-500 mt-2">Il y a 2 heures</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="text-2xl font-extrabold mb-6">Journal du laboratoire</h2>
+            <div class="resource-card p-0">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-gray-400 text-xs uppercase border-b border-white/5">
+                            <th class="p-4">Utilisateur</th>
+                            <th class="p-4">Action</th>
+                            <th class="p-4">Module</th>
+                            <th class="p-4">Horodatage</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                            <td class="p-4 font-bold">Dr. Smith</td>
+                            <td class="p-4">Mise à jour du protocole CRISPR</td>
+                            <td class="p-4"><span class="bg-purple-500/10 text-purple-400 px-2 py-1 rounded">Édition</span></td>
+                            <td class="p-4 text-gray-500">14:25:01</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                            <td class="p-4 font-bold">Système IA</td>
+                            <td class="p-4">Optimisation des ressources GPU</td>
+                            <td class="p-4"><span class="bg-cyan-500/10 text-cyan-400 px-2 py-1 rounded">Auto</span></td>
+                            <td class="p-4 text-gray-500">14:10:44</td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition">
+                            <td class="p-4 font-bold">M. Laurent</td>
+                            <td class="p-4">Exportation rapport PDF NGS</td>
+                            <td class="p-4"><span class="bg-gray-500/10 text-gray-400 px-2 py-1 rounded">Sortie</span></td>
+                            <td class="p-4 text-gray-500">13:55:12</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+   <canvas id="constellation-canvas"></canvas>
+   <footer class="main-footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>LabGenius</h4>
+                    <p>La génétique du futur, accessible aujourd'hui.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="#plan-site">Plan du site</a></li>
+                        <li>
+                            <a href="#contact">Contact</a>
+                        </li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#support">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contactez-nous</h4>
+                    <p>Email: <a href="mailto:contact@labgenius.fr">contact@labgenius.fr</a></p>
+                    <p>Téléphone: <a href="tel:+242061234567">+242 06 123 4567</a></p>
+                    <p>Adresse: 123 Rue de la Science, POINTE-NOIRE, Congo</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-icons">
+                        <a href="#"><img src="https://via.placeholder.com/30x30?text=F" alt="Facebook" width="30"></a>
+                        <a href="#"><img src="https://via.placeholder.com/30x30?text=T" alt="Twitter" width="30"></a>
+                        <a href="#"><img src="https://via.placeholder.com/30x30?text=L" alt="LinkedIn" width="30"></a>
+                        <a href="#"><img src="https://via.placeholder.com/30x30?text=I" alt="Instagram" width="30"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LabGenius. Tous droits réservés.</p>
+            </div>
+        </footer>
+
+    <script src="assets/script/Thémesombre.js"></script>
+</body>
+</html>
